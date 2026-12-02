@@ -1,0 +1,3496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arshad's BrandCheck — Cheapest &amp; Genuine Brand Product Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --border: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #475569;
+  --subtle: #64748b;
+
+  --indigo: #4f46e5;
+  --indigo-soft: #eef2ff;
+  --emerald: #059669;
+  --emerald-soft: #ecfdf5;
+  --amber: #d97706;
+  --amber-soft: #fffbeb;
+  --rose: #dc2626;
+  --rose-soft: #fef2f2;
+
+  --radius: 14px;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.brand-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.2rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+}
+
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brand-title span {
+  color: var(--indigo);
+}
+
+.brand-subtitle {
+  font-size: 0.75rem;
+  color: var(--subtle);
+  font-weight: 500;
+}
+
+.main-nav {
+  display: flex;
+  gap: 6px;
+  background: var(--surface-alt);
+  padding: 4px;
+  border-radius: 11px;
+}
+
+.nav-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+}
+
+.nav-btn:hover {
+  color: var(--ink);
+}
+
+.nav-btn.active {
+  background: var(--surface);
+  color: var(--indigo);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.badge-count {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-size: 0.72rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* Buttons */
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 9px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.btn:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #4338ca;
+  border-color: #4338ca;
+}
+
+.btn-sm {
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  border-radius: 8px;
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--rose);
+}
+
+.btn-danger-ghost:hover {
+  background: var(--rose-soft);
+  border-color: #fecaca;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 12px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f8fc 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 0 26px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.owner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18);
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #4f46e5, #0284c7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-emerald { color: var(--emerald); }
+.text-rose { color: var(--rose); }
+.text-indigo { color: var(--indigo); }
+.text-amber { color: var(--amber); }
+
+.hero-desc {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 60ch;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stat-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.stat-value {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.stat-sub {
+  font-size: 0.74rem;
+  color: var(--subtle);
+}
+
+/* Main Content */
+.main-content {
+  padding: 24px 20px 56px;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.search-box {
+  flex: 1 1 320px;
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  pointer-events: none;
+}
+
+.search-box input,
+.search-box input[type="text"] {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.92rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.search-box input:focus {
+  border-color: var(--indigo);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.filters-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+select,
+input[type="text"],
+input[type="number"],
+input[type="url"] {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-family: inherit;
+  font-size: 0.875rem;
+  color: var(--ink);
+  outline: none;
+}
+
+select:focus,
+input:focus {
+  border-color: var(--indigo);
+}
+
+.category-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.pill {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.pill:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.legend-bar {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.status-dot.genuine { background: var(--emerald); }
+.status-dot.caution { background: var(--amber); }
+.status-dot.risky { background: var(--rose); }
+
+/* Product Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 18px;
+}
+
+.product-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+}
+
+.product-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.product-id-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.product-emoji {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  flex-shrink: 0;
+  color: #fff;
+}
+
+.brand-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--indigo);
+}
+
+.arshad-pick-badge {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.product-title {
+  margin: 3px 0 2px;
+  font-size: 1.03rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.product-cat {
+  font-size: 0.76rem;
+  color: var(--subtle);
+}
+
+.bookmark-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 6px 9px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  color: var(--subtle);
+}
+
+.bookmark-btn.saved {
+  background: var(--indigo-soft);
+  border-color: #c7d2fe;
+  color: var(--indigo);
+}
+
+/* Best Deal Summary Box inside Card */
+.deal-highlight {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.deal-highlight .label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.deal-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.price-main {
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.price-mrp {
+  font-size: 0.82rem;
+  color: var(--subtle);
+  text-decoration: line-through;
+}
+
+.save-tag {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.best-store-meta {
+  text-align: right;
+  font-size: 0.78rem;
+}
+
+.best-store-name {
+  font-weight: 700;
+  display: block;
+}
+
+/* Mini Listings Preview */
+.listings-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.listing-row-mini {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.listing-row-mini.risky-row {
+  background: #fff8f8;
+  border-color: #fecaca;
+}
+
+.listing-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.listing-store {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.auth-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.auth-pill.genuine {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.auth-pill.caution {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.auth-pill.fake_risk,
+.auth-pill.risky {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+.risk-note {
+  font-size: 0.75rem;
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.safe-note {
+  font-size: 0.75rem;
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+/* Stores Directory */
+.section-header {
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+.section-header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.stores-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+
+.store-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.store-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.store-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.store-domain {
+  font-size: 0.78rem;
+  color: var(--subtle);
+}
+
+.trust-meter {
+  height: 7px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.trust-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.store-detail-box {
+  background: var(--surface-alt);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.store-detail-box strong {
+  color: var(--ink);
+}
+
+/* Deal Checker */
+.checker-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.checker-card,
+.history-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+
+.owner-mini-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--indigo);
+  background: var(--indigo-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+
+.checker-card h2,
+.history-card h3 {
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 13px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.quick-presets {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  font-size: 0.78rem;
+  color: var(--subtle);
+}
+
+.preset-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.preset-btn:hover {
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+.analyzer-result {
+  margin-top: 18px;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+.analyzer-result.genuine {
+  background: var(--emerald-soft);
+  border-color: #a7f3d0;
+}
+
+.analyzer-result.caution {
+  background: var(--amber-soft);
+  border-color: #fde68a;
+}
+
+.analyzer-result.fake_risk {
+  background: var(--rose-soft);
+  border-color: #fecaca;
+}
+
+.analyzer-result h4 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.analyzer-result ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.history-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 0.82rem;
+}
+
+.history-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-dialog {
+  background: var(--surface);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+}
+
+.modal-dialog.modal-lg {
+  max-width: 920px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+
+.modal-header h3 {
+  margin: 0;
+}
+
+.close-btn {
+  border: none;
+  background: var(--surface-alt);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+}
+
+.modal-body {
+  padding: 20px 22px;
+}
+
+.tip-banner {
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+th, td {
+  padding: 11px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  background: var(--surface-alt);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--subtle);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr.risky-tr {
+  background: #fff8f8;
+}
+
+.inline-add-box {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.inline-add-box h4 {
+  margin: 0 0 12px;
+}
+
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 14px 0;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 20px 0;
+  font-size: 0.84rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--ink);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+  z-index: 200;
+}
+
+.loading-state,
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: 36px 20px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .hero-grid,
+  .checker-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .products-grid,
+  .stores-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-lockup" onclick="switchTab('catalog')">
+        <div class="brand-avatar" aria-hidden="true">A</div>
+        <div>
+          <div class="brand-title">Arshad's <span>BrandCheck</span></div>
+          <div class="brand-subtitle">Cheapest Price &amp; Genuine Seller Intelligence · India (INR ₹)</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <button class="nav-btn active" data-tab="catalog" onclick="switchTab('catalog')">Compare Brands</button>
+        <button class="nav-btn" data-tab="stores" onclick="switchTab('stores')">Site Trust Directory</button>
+        <button class="nav-btn" data-tab="checker" onclick="switchTab('checker')">Genuine Deal Checker</button>
+        <button class="nav-btn" data-tab="watchlist" onclick="switchTab('watchlist')">
+          Saved <span class="badge-count" id="savedCount">0</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-primary" onclick="openAddProductModal()">+ Add Product</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="owner-pill">
+          <span class="dot-live"></span>
+          Curated &amp; Owned by <strong>Arshad</strong>
+        </div>
+        <h1>Find where brand products are <span class="text-gradient">cheapest</span> — and whether they're <span class="text-emerald">100% genuine</span>.</h1>
+        <p class="hero-desc">
+          Compare live Indian retail prices across Official Stores, Croma, Reliance Digital, Tata CLiQ, Nykaa, VegNonVeg, Amazon.in, Flipkart, Myntra &amp; AJIO — while spotting risky grey-market &amp; counterfeit sellers before you pay.
+        </p>
+      </div>
+
+      <div class="hero-stats" id="heroStats">
+        <div class="stat-card">
+          <span class="stat-label">Tracked Brand Products</span>
+          <strong class="stat-value" id="statProducts">—</strong>
+          <span class="stat-sub">Tech · Sneakers · Fashion · Beauty</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Verified / Safe Listings</span>
+          <strong class="stat-value text-emerald" id="statSafe">—</strong>
+          <span class="stat-sub">Authorized &amp; seller-checked</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Fake-Risk Traps Flagged</span>
+          <strong class="stat-value text-rose" id="statRisky">—</strong>
+          <span class="stat-sub">7A clones &amp; unverified sellers</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Trusted Indian Sites</span>
+          <strong class="stat-value text-indigo" id="statStores">—</strong>
+          <span class="stat-sub">Scored out of 100</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    <!-- TAB 1: CATALOG -->
+    <section id="tab-catalog" class="tab-panel active">
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search brand, product, or store (e.g. AirPods, Samba, Dyson, Croma, Myntra)..." oninput="debouncedLoadProducts()" />
+        </div>
+
+        <div class="filters-row">
+          <select id="brandFilter" onchange="loadProducts()" aria-label="Filter by brand">
+            <option value="all">All Brands</option>
+          </select>
+
+          <select id="authFilter" onchange="loadProducts()" aria-label="Filter by authenticity">
+            <option value="all">All Listings (Show Risks Too)</option>
+            <option value="safe_only">Safe &amp; Genuine Only</option>
+            <option value="genuine_only">100% Authorized Genuine Only</option>
+            <option value="has_risky">Has Fake-Risk Trap Warnings</option>
+          </select>
+
+          <select id="sortFilter" onchange="loadProducts()" aria-label="Sort products">
+            <option value="cheapest_genuine">Sort: Arshad's Best Genuine Deals</option>
+            <option value="cheapest_any">Sort: Lowest Price Overall</option>
+            <option value="discount">Sort: Highest Safe Discount %</option>
+            <option value="trust">Sort: Highest Store Trust</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="category-pills" id="categoryPills">
+        <button class="pill active" data-category="all" onclick="selectCategory('all', this)">All Categories</button>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><span class="status-dot genuine"></span> <strong>Verified Genuine</strong> (Official / Authorized Partner)</span>
+        <span class="legend-item"><span class="status-dot caution"></span> <strong>Verify Seller</strong> (Open Marketplace — check 'Sold By')</span>
+        <span class="legend-item"><span class="status-dot risky"></span> <strong>High Fake Risk</strong> (Grey-market / 7A copy trap)</span>
+      </div>
+
+      <div id="productsGrid" class="products-grid">
+        <div class="loading-state">Loading Arshad's BrandCheck catalog...</div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SITE TRUST DIRECTORY -->
+    <section id="tab-stores" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Arshad's Shopping Site Legitimacy Directory</h2>
+          <p>Know which Indian websites buy directly from brands, which marketplaces require checking the seller name, and which sites to avoid.</p>
+        </div>
+      </div>
+      <div id="storesGrid" class="stores-grid"></div>
+    </section>
+
+    <!-- TAB 3: GENUINE DEAL & URL CHECKER -->
+    <section id="tab-checker" class="tab-panel">
+      <div class="checker-layout">
+        <div class="checker-card">
+          <div class="owner-mini-tag">Arshad's Live Analyzer</div>
+          <h2>Is This Brand Deal Genuine or Fake?</h2>
+          <p class="muted">Paste any store name or listing URL along with its quoted price and official MRP. We check authorized Indian domain registries, counterfeit keyword flags, and unrealistically deep discount anomalies.</p>
+
+          <form id="analyzerForm" onsubmit="runAnalyzer(event)">
+            <div class="form-group">
+              <label for="chkProduct">Product Name &amp; Brand</label>
+              <input type="text" id="chkProduct" required placeholder="e.g. Apple AirPods Pro 2 or Nike Samba OG" />
+            </div>
+
+            <div class="form-group">
+              <label for="chkStore">Website URL or Seller / Store Name</label>
+              <input type="text" id="chkStore" required placeholder="e.g. https://www.croma.com/... or insta-7a-kicks" />
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="chkPrice">Quoted Price (₹)</label>
+                <input type="number" id="chkPrice" required min="1" placeholder="e.g. 18999" />
+              </div>
+              <div class="form-group">
+                <label for="chkMrp">Official Brand MRP (₹)</label>
+                <input type="number" id="chkMrp" required min="1" placeholder="e.g. 24900" />
+              </div>
+            </div>
+
+            <div class="quick-presets">
+              <span>Try example:</span>
+              <button type="button" class="preset-btn" onclick="fillPreset('Apple AirPods Pro 2', 'https://www.croma.com/apple-airpods-pro', 21990, 24900)">Croma AirPods</button>
+              <button type="button" class="preset-btn" onclick="fillPreset('Dyson Airwrap Complete', 'https://insta-deals-reseller.shop/dyson-7a', 14999, 45900)">Insta Dyson Trap</button>
+              <button type="button" class="preset-btn" onclick="fillPreset('Nike Air Jordan 1 Low', 'amazon.in', 7499, 8995)">Amazon Jordan 1</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Analyze Authenticity &amp; Price</button>
+          </form>
+
+          <div id="analyzerResult" class="analyzer-result hidden"></div>
+        </div>
+
+        <div class="history-card">
+          <h3>Recent Checks by Arshad</h3>
+          <div id="analyzerHistory" class="history-list">
+            <p class="muted">No recent checks yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WATCHLIST -->
+    <section id="tab-watchlist" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Arshad's Saved Watchlist</h2>
+          <p>Products you bookmarked to monitor cheapest genuine prices.</p>
+        </div>
+      </div>
+      <div id="watchlistGrid" class="products-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Arshad's BrandCheck</strong> — Independent Brand Price &amp; Authenticity Tracker (INR ₹)
+      </div>
+      <div class="muted">
+        Owned &amp; Curated by <strong>Arshad</strong> · Verify seller name &amp; GST invoice before purchase
+      </div>
+    </div>
+  </footer>
+
+  <!-- PRODUCT COMPARISON MODAL -->
+  <div id="productModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'productModal')">
+    <div class="modal-dialog modal-lg" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div id="modalProductHeader"></div>
+        <button class="close-btn" onclick="closeModal('productModal')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" id="modalProductBody"></div>
+    </div>
+  </div>
+
+  <!-- ADD PRODUCT MODAL -->
+  <div id="addProductModal" class="modal-backdrop hidden" onclick="closeModalOnBackdrop(event, 'addProductModal')">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div>
+          <span class="owner-mini-tag">Arshad's Catalog Manager</span>
+          <h3>Add Brand Product &amp; Initial Deal</h3>
+        </div>
+        <button class="close-btn" onclick="closeModal('addProductModal')" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addProductForm" onsubmit="submitNewProduct(event)">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newName">Product Name</label>
+              <input type="text" id="newName" required placeholder="e.g. Apple Watch Series 10" />
+            </div>
+            <div class="form-group">
+              <label for="newBrand">Brand</label>
+              <input type="text" id="newBrand" required placeholder="e.g. Apple" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newCategory">Category</label>
+              <select id="newCategory">
+                <option value="Electronics & Tech">Electronics &amp; Tech</option>
+                <option value="Sneakers & Footwear">Sneakers &amp; Footwear</option>
+                <option value="Fashion & Watches">Fashion &amp; Watches</option>
+                <option value="Beauty & Skincare">Beauty &amp; Skincare</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newMrp">Official MRP (₹)</label>
+              <input type="number" id="newMrp" required min="1" placeholder="46900" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="newDesc">Short Description</label>
+            <input type="text" id="newDesc" placeholder="Key specs or model details" />
+          </div>
+
+          <div class="form-group">
+            <label for="newTips">How to Check Authenticity</label>
+            <input type="text" id="newTips" placeholder="e.g. Check Apple serial coverage &amp; sealed pull-tab" />
+          </div>
+
+          <hr class="divider" />
+          <h4>First Store Price Listing (Optional)</h4>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newStoreId">Store / Site</label>
+              <select id="newStoreId"></select>
+            </div>
+            <div class="form-group">
+              <label for="newPrice">Listing Price (₹)</label>
+              <input type="number" id="newPrice" min="1" placeholder="42900" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newSeller">Seller Name</label>
+              <input type="text" id="newSeller" placeholder="e.g. Croma Direct" />
+            </div>
+            <div class="form-group">
+              <label for="newAuthStatus">Authenticity Verdict</label>
+              <select id="newAuthStatus">
+                <option value="genuine">Verified Genuine</option>
+                <option value="caution">Caution (Verify Seller)</option>
+                <option value="fake_risk">High Fake Risk</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="newUrl">Product URL</label>
+            <input type="url" id="newUrl" placeholder="https://www.croma.com/" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Save to Arshad's Database</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+window.BRANDCHECK_SEED = {
+  "stores": [
+    {
+      "id": 1,
+      "name": "Official Brand Store",
+      "domain": "brand-official.in",
+      "store_type": "Direct Manufacturer",
+      "authenticity_tier": "verified",
+      "trust_score": 99,
+      "authorized_partner": 1,
+      "warranty_support": "Full Official Brand Warranty & Authenticity Guarantee",
+      "summary": "Direct-to-consumer official India websites (Apple India, Nike.com/in, Samsung.com/in, Dyson.in, Casioindiashop, etc.). Zero counterfeit risk.",
+      "red_flags": "Almost none — watch only for lookalike typo domains.",
+      "buying_tips": "Always benchmark MRP and official promo bank discounts here first."
+    },
+    {
+      "id": 6,
+      "name": "Sephora India (Nysaa)",
+      "domain": "sephora.in",
+      "store_type": "Authorized Beauty Retail",
+      "authenticity_tier": "verified",
+      "trust_score": 97,
+      "authorized_partner": 1,
+      "warranty_support": "Official Brand-Authorized Stock",
+      "summary": "Official Sephora India storefront carrying authentic global beauty brands.",
+      "red_flags": "None on official domain sephora.in.",
+      "buying_tips": "Best place for exclusive Sephora sets and guaranteed fresh batch codes."
+    },
+    {
+      "id": 3,
+      "name": "Croma",
+      "domain": "croma.com",
+      "store_type": "Authorized Electronics Retail",
+      "authenticity_tier": "verified",
+      "trust_score": 96,
+      "authorized_partner": 1,
+      "warranty_support": "Official Manufacturer Warranty + Store Support",
+      "summary": "Tata-owned authorized electronics chain for Apple, Sony, Samsung, Bose, and Dyson.",
+      "red_flags": "Confirm stock is sold directly by Croma rather than third-party marketplace listings if any.",
+      "buying_tips": "Often cheaper than Official Apple/Sony MSRP with HDFC/ICICI instant card discounts."
+    },
+    {
+      "id": 7,
+      "name": "VegNonVeg / Superkicks",
+      "domain": "vegnonveg.com",
+      "store_type": "Authorized Sneaker Boutique",
+      "authenticity_tier": "verified",
+      "trust_score": 96,
+      "authorized_partner": 1,
+      "warranty_support": "Authorized Nike / Adidas / NB Partner",
+      "summary": "India's premier authorized sneaker boutiques for Air Jordans, Adidas Originals, and New Balance.",
+      "red_flags": "Limited sizes sell out fast; watch out for fake clone Instagram pages using their name.",
+      "buying_tips": "100% genuine retail pairs at official Indian MRP without middleman markups."
+    },
+    {
+      "id": 4,
+      "name": "Reliance Digital",
+      "domain": "reliancedigital.in",
+      "store_type": "Authorized Electronics Retail",
+      "authenticity_tier": "verified",
+      "trust_score": 95,
+      "authorized_partner": 1,
+      "warranty_support": "Official Manufacturer Warranty",
+      "summary": "Authorized nationwide electronics retailer with genuine sealed-box inventory.",
+      "red_flags": "Check open-box / demo clearance tags before ordering deeply discounted display units.",
+      "buying_tips": "Strong festival & bank card offers on iPhones, Galaxy flagships, and Sony audio."
+    },
+    {
+      "id": 5,
+      "name": "Nykaa / Nykaa Luxe",
+      "domain": "nykaa.com",
+      "store_type": "Authorized Beauty Retailer",
+      "authenticity_tier": "verified",
+      "trust_score": 95,
+      "authorized_partner": 1,
+      "warranty_support": "100% Brand-Sourced Beauty Guarantee",
+      "summary": "Authorized India retail partner for MAC, CeraVe, Dyson Beauty, and Sephora/Luxe skincare.",
+      "red_flags": "Verify 'Fulfilled by Nykaa' on non-brand third-party beauty accessories.",
+      "buying_tips": "Wait for Pink Friday / Hot Pink sales for genuine 15-25% off MAC & CeraVe."
+    },
+    {
+      "id": 2,
+      "name": "Tata CLiQ / CLiQ Luxury",
+      "domain": "tatacliq.com",
+      "store_type": "Curated Marketplace",
+      "authenticity_tier": "verified",
+      "trust_score": 94,
+      "authorized_partner": 1,
+      "warranty_support": "Official Brand Warranty Included",
+      "summary": "Tata Group's curated platform sourcing directly from brands and authorized Indian distributors.",
+      "red_flags": "Check luxury seller tag on CLiQ Luxury for high-ticket watches and bags.",
+      "buying_tips": "Great for watches (Casio, Fossil), luxury fashion, and electronics during bank sales."
+    },
+    {
+      "id": 10,
+      "name": "Myntra",
+      "domain": "myntra.com",
+      "store_type": "Fashion Marketplace",
+      "authenticity_tier": "caution",
+      "trust_score": 86,
+      "authorized_partner": 0,
+      "warranty_support": "Genuine from Brand-Authorized Sellers",
+      "summary": "Reliable for Nike, Adidas, Puma, Levi's, Fossil, and Zara-style fashion when bought from official brand sellers.",
+      "red_flags": "Some third-party watch/sneaker resellers may slip in returned/swapped items—film unboxing.",
+      "buying_tips": "Check seller name (e.g., Nike India Pvt Ltd, Adidas India, Fossil India) and inspect tags on delivery."
+    },
+    {
+      "id": 11,
+      "name": "AJIO / AJIO Luxe",
+      "domain": "ajio.com",
+      "store_type": "Fashion Marketplace",
+      "authenticity_tier": "caution",
+      "trust_score": 85,
+      "authorized_partner": 0,
+      "warranty_support": "Reliance-backed; Genuine on AJIO Luxe & Brand Stores",
+      "summary": "Great sneaker and denim discounts. AJIO Luxe is curated and authentic for luxury labels.",
+      "red_flags": "Inspect sneaker box condition and barcode upon delivery for standard marketplace items.",
+      "buying_tips": "Great coupon stacking on Levi's, Puma, and Adidas Originals."
+    },
+    {
+      "id": 8,
+      "name": "Amazon.in",
+      "domain": "amazon.in",
+      "store_type": "Open Marketplace",
+      "authenticity_tier": "caution",
+      "trust_score": 82,
+      "authorized_partner": 0,
+      "warranty_support": "Genuine ONLY if bought from Authorized Seller",
+      "summary": "Massive price deals, but authenticity depends strictly on the seller name on the product page.",
+      "red_flags": "Unknown 3rd-party sellers with no ratings, 'Imported without box', or suspiciously low prices.",
+      "buying_tips": "Always check 'Sold by' — trust Appario/Cocoblu/Clicktech Retail/RK World Infocom/Official Brand Storefronts."
+    },
+    {
+      "id": 9,
+      "name": "Flipkart",
+      "domain": "flipkart.com",
+      "store_type": "Open Marketplace",
+      "authenticity_tier": "caution",
+      "trust_score": 79,
+      "authorized_partner": 0,
+      "warranty_support": "Genuine with F-Assured Authorized Sellers",
+      "summary": "Often has the lowest sale prices in India, especially Big Billion Days, but seller verification is essential.",
+      "red_flags": "Non-Assured sellers, missing GST invoice, or unsealed electronics.",
+      "buying_tips": "Look for 'Flipkart Assured' + known authorized sellers (SuperComNet, RetailNet, Nike India, Wizrob)."
+    },
+    {
+      "id": 13,
+      "name": "Grey Market / Local Unverified Site",
+      "domain": "supercheap-imports-in.com",
+      "store_type": "Unverified Discount Site",
+      "authenticity_tier": "risky",
+      "trust_score": 28,
+      "authorized_partner": 0,
+      "warranty_support": "No Official India Warranty",
+      "summary": "Unlisted grey-market importers selling global/refurbished units or counterfeit accessories at rock-bottom prices.",
+      "red_flags": "No GST invoice, no brand service center warranty, vague return policy.",
+      "buying_tips": "Never buy Apple, Dyson, Skincare, or Luxury items here expecting authentic new products."
+    },
+    {
+      "id": 12,
+      "name": "Unverified Insta / WhatsApp Reseller",
+      "domain": "insta-deals-reseller.shop",
+      "store_type": "Social Media / Grey Market",
+      "authenticity_tier": "risky",
+      "trust_score": 22,
+      "authorized_partner": 0,
+      "warranty_support": "No Brand Warranty (Often 1st-Copy / Counterfeit)",
+      "summary": "Pages promising 'UA quality', '7A copy', 'imported surplus', or 'customs seized' luxury & sneakers at 60-80% off.",
+      "red_flags": "COD only without open-box check, WhatsApp-only support, unrealistic 70% discounts on Apple/Dyson/Gucci.",
+      "buying_tips": "Avoid for genuine purchases — high risk of high-grade fakes or refurbished parts sold as new."
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Apple AirPods Pro (2nd Gen, USB-C)",
+      "brand": "Apple",
+      "category": "Electronics & Tech",
+      "mrp_inr": 24900,
+      "image_emoji": "🎧",
+      "accent_color": "#2563eb",
+      "description": "Active Noise Cancellation, Adaptive Audio, MagSafe Charging Case (USB-C) with H2 chip.",
+      "auth_check_tips": "Verify serial number at checkcoverage.apple.com, confirm Apple India warranty start date, and check precision finding (U1 chip) — fakes cannot mimic U1 Find My.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 2,
+      "name": "Sony WH-1000XM5 Wireless Headphones",
+      "brand": "Sony",
+      "category": "Electronics & Tech",
+      "mrp_inr": 34990,
+      "image_emoji": "🎵",
+      "accent_color": "#0f766e",
+      "description": "Industry-leading ANC headphones with 8 microphones, 30-hour battery, and multipoint Bluetooth.",
+      "auth_check_tips": "Test connection with the official Sony Sound Connect app; counterfeit units will never pair inside Sony's app or support LDAC.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 5,
+      "name": "Nike Air Jordan 1 Low",
+      "brand": "Nike",
+      "category": "Sneakers & Footwear",
+      "mrp_inr": 8995,
+      "image_emoji": "👟",
+      "accent_color": "#dc2626",
+      "description": "Classic low-top leather court sneaker with encapsulated Air-Sole unit and Wings logo.",
+      "auth_check_tips": "Verify Nike India MRP sticker on box, clean stitching around Swoosh, and QR code inside tongue label redirecting to Nike.com.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 6,
+      "name": "Adidas Samba OG (Cloud White / Core Black)",
+      "brand": "Adidas",
+      "category": "Sneakers & Footwear",
+      "mrp_inr": 10999,
+      "image_emoji": "⚽",
+      "accent_color": "#111827",
+      "description": "Iconic indoor football silhouette with T-toe suede overlay, gum rubber sole, and gold Samba foil.",
+      "auth_check_tips": "Check suede nap quality, distinct gum sole translucency, and matching batch codes inside left & right tongues.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 9,
+      "name": "Casio G-Shock GA-2100-1A1 ('CasiOak')",
+      "brand": "Casio",
+      "category": "Fashion & Watches",
+      "mrp_inr": 9495,
+      "image_emoji": "⌚",
+      "accent_color": "#1e293b",
+      "description": "Octagonal carbon-core guard analog-digital watch with 200m water resistance.",
+      "auth_check_tips": "Register the 16-digit warranty serial on Casio India's official portal; verify crisp 3-letter day wheel alignment.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 12,
+      "name": "Gucci GG Marmont Matelassé Mini Bag",
+      "brand": "Gucci",
+      "category": "Fashion & Watches",
+      "mrp_inr": 175000,
+      "image_emoji": "👜",
+      "accent_color": "#7c2d12",
+      "description": "Chevron matelassé leather shoulder bag with antique gold-toned Double G hardware.",
+      "auth_check_tips": "Only buy from Gucci boutiques or Tata CLiQ Luxury / AJIO Luxe; verify NFC tag/microchip, controllable leather grain, and clean font stamp.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 14,
+      "name": "Dyson Airwrap Multi-Styler Complete Long",
+      "brand": "Dyson",
+      "category": "Beauty & Skincare",
+      "mrp_inr": 45900,
+      "image_emoji": "💨",
+      "accent_color": "#be185d",
+      "description": "Coanda airflow styler for curling, waving, smoothing, and drying without extreme heat.",
+      "auth_check_tips": "Register machine serial number on Dyson.in immediately; counterfeit Dyson units lack temperature sensors and overheat.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 15,
+      "name": "CeraVe Moisturising Cream (340g Tub)",
+      "brand": "CeraVe",
+      "category": "Beauty & Skincare",
+      "mrp_inr": 1550,
+      "image_emoji": "🧴",
+      "accent_color": "#0284c7",
+      "description": "Dermatologist-developed barrier repair cream with 3 essential ceramides and hyaluronic acid.",
+      "auth_check_tips": "Check L'Oréal India import sticker & batch code; avoid unsealed jars from unknown marketplace sellers.",
+      "is_arshad_pick": 1,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 3,
+      "name": "Samsung Galaxy S24 Ultra (256GB)",
+      "brand": "Samsung",
+      "category": "Electronics & Tech",
+      "mrp_inr": 129999,
+      "image_emoji": "📱",
+      "accent_color": "#4f46e5",
+      "description": "Flagship titanium smartphone with Snapdragon 8 Gen 3, 200MP camera, and built-in S Pen.",
+      "auth_check_tips": "Check IMEI on Samsung Members app, confirm 'Made in India' sealed sticker, and demand a GST invoice for Samsung India warranty.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 4,
+      "name": "Bose QuietComfort Ultra Headphones",
+      "brand": "Bose",
+      "category": "Electronics & Tech",
+      "mrp_inr": 35900,
+      "image_emoji": "🔊",
+      "accent_color": "#334155",
+      "description": "Spatialized Immersive Audio with CustomTune noise cancellation and premium metallic hinges.",
+      "auth_check_tips": "Pair with the official Bose Music app to validate serial registration and firmware updates.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 7,
+      "name": "New Balance 550 (White / Green)",
+      "brand": "New Balance",
+      "category": "Sneakers & Footwear",
+      "mrp_inr": 11999,
+      "image_emoji": "🏃",
+      "accent_color": "#059669",
+      "description": "1989 retro basketball low-top crafted with perforated leather overlays and heritage 'N' logo.",
+      "auth_check_tips": "Inspect clean embossed '550' badge, consistent heel NB embroidery, and UV-reactive tongue tag.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 8,
+      "name": "Puma Palermo Leather Sneakers",
+      "brand": "Puma",
+      "category": "Sneakers & Footwear",
+      "mrp_inr": 6999,
+      "image_emoji": "🐆",
+      "accent_color": "#b45309",
+      "description": "80s terrace classic featuring T-toe construction, signature tag, and classic gum outsole.",
+      "auth_check_tips": "Verify Puma India import label, foil branding crispness, and insole density.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 10,
+      "name": "Fossil Neutra Chronograph Leather Watch",
+      "brand": "Fossil",
+      "category": "Fashion & Watches",
+      "mrp_inr": 11995,
+      "image_emoji": "🕰️",
+      "accent_color": "#92400e",
+      "description": "44mm stainless steel minimalist chronograph with genuine brown leather strap.",
+      "auth_check_tips": "Confirm Fossil India warranty booklet stamped/invoiced by authorized seller (avoid steep 65% off unknown sites).",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 11,
+      "name": "Levi's 511 Slim Fit Stretch Jeans",
+      "brand": "Levi's",
+      "category": "Fashion & Watches",
+      "mrp_inr": 3799,
+      "image_emoji": "👖",
+      "accent_color": "#1d4ed8",
+      "description": "Signature modern slim fit below the waist with comfortable stretch denim.",
+      "auth_check_tips": "Inspect copper rivets with Levi's engraving, care tag inside pocket with style code, and Two Horse leather patch.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 13,
+      "name": "Zara Tailored Wool-Blend Oversized Coat",
+      "brand": "Zara",
+      "category": "Fashion & Watches",
+      "mrp_inr": 10990,
+      "image_emoji": "🧥",
+      "accent_color": "#3f3f46",
+      "description": "Structured lapel collar coat crafted from Italian Manteco wool-blend fabric.",
+      "auth_check_tips": "Zara India only sells officially through Zara.com/in and physical Zara stores — any external site claiming 'Zara Surplus 70% Off' is unauthorized or counterfeit.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 16,
+      "name": "MAC Retro Matte Lipstick — Ruby Woo",
+      "brand": "MAC",
+      "category": "Beauty & Skincare",
+      "mrp_inr": 2300,
+      "image_emoji": "💄",
+      "accent_color": "#b91c1c",
+      "description": "Iconic vivid blue-red matte lipstick with 8-hour wear and subtle vanilla scent.",
+      "auth_check_tips": "Authentic MAC bullets have a signature sweet vanilla scent, magnetic/snug cap click, and ELCA India import label.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    },
+    {
+      "id": 17,
+      "name": "Sephora / Estée Lauder Advanced Night Repair (50ml)",
+      "brand": "Estée Lauder",
+      "category": "Beauty & Skincare",
+      "mrp_inr": 9800,
+      "image_emoji": "✨",
+      "accent_color": "#6d28d9",
+      "description": "Cult-favorite hyaluronic acid peptide serum for overnight skin renewal.",
+      "auth_check_tips": "Verify dropper precision, golden amber glass bottle weight, and batch code on CheckFresh.",
+      "is_arshad_pick": 0,
+      "created_at": "2026-12-02 11:30:42"
+    }
+  ],
+  "listings": [
+    {
+      "id": 58,
+      "product_id": 16,
+      "store_id": 12,
+      "price_inr": 650,
+      "seller_name": "GlamWholesale_IN",
+      "authenticity_status": "fake_risk",
+      "trust_score": 10,
+      "warranty_info": "Fake / Toxic Ingredients",
+      "shipping_info": "COD",
+      "listing_url": "https://insta-deals-reseller.shop/",
+      "notes": "MAC lipsticks under ₹1,000 are counterfeit and unsafe for skin.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 54,
+      "product_id": 15,
+      "store_id": 9,
+      "price_inr": 799,
+      "seller_name": "Unverified Cosmetics Seller",
+      "authenticity_status": "fake_risk",
+      "trust_score": 25,
+      "warranty_info": "High Fake Skincare Risk",
+      "shipping_info": "3-5 Days",
+      "listing_url": "https://www.flipkart.com/",
+      "notes": "Suspiciously cheap tubs (~50% off) often contain counterfeit lotion.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 53,
+      "product_id": 15,
+      "store_id": 8,
+      "price_inr": 1249,
+      "seller_name": "RK World Infocom / 3rd Party",
+      "authenticity_status": "caution",
+      "trust_score": 76,
+      "warranty_info": "Verify Seller Carefully",
+      "shipping_info": "1-2 Days",
+      "listing_url": "https://www.amazon.in/",
+      "notes": "CeraVe is widely faked on marketplaces — ONLY buy if sold by RK World Infocom Pvt Ltd or official CeraVe store.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 51,
+      "product_id": 15,
+      "store_id": 5,
+      "price_inr": 1318,
+      "seller_name": "Nykaa Official (L'Oréal India)",
+      "authenticity_status": "genuine",
+      "trust_score": 98,
+      "warranty_info": "100% Authentic Batch Verified",
+      "shipping_info": "1-2 Days",
+      "listing_url": "https://www.nykaa.com/",
+      "notes": "Cheapest 100% safe & genuine price during Nykaa sales.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 52,
+      "product_id": 15,
+      "store_id": 6,
+      "price_inr": 1550,
+      "seller_name": "Sephora India",
+      "authenticity_status": "genuine",
+      "trust_score": 98,
+      "warranty_info": "100% Authentic",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://sephora.in/",
+      "notes": "Official MRP, guaranteed fresh batch.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 40,
+      "product_id": 11,
+      "store_id": 11,
+      "price_inr": 1899,
+      "seller_name": "Levi Strauss India",
+      "authenticity_status": "caution",
+      "trust_score": 90,
+      "warranty_info": "Genuine Levi's India",
+      "shipping_info": "3-4 Days",
+      "listing_url": "https://www.ajio.com/",
+      "notes": "Cheapest genuine price (~50% off) during seasonal sales from Levi Strauss India.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 56,
+      "product_id": 16,
+      "store_id": 5,
+      "price_inr": 1955,
+      "seller_name": "Nykaa Official (MAC Authorized)",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "Official ELCA India Stock",
+      "shipping_info": "1-2 Days",
+      "listing_url": "https://www.nykaa.com/",
+      "notes": "Cheapest genuine price (~15% off) during Nykaa Pink sales.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 57,
+      "product_id": 16,
+      "store_id": 6,
+      "price_inr": 2070,
+      "seller_name": "Sephora India",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "Official ELCA India Stock",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://sephora.in/",
+      "notes": "100% authentic.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 41,
+      "product_id": 11,
+      "store_id": 10,
+      "price_inr": 2089,
+      "seller_name": "Levi Strauss India",
+      "authenticity_status": "caution",
+      "trust_score": 90,
+      "warranty_info": "Genuine Levi's India",
+      "shipping_info": "2-3 Days",
+      "listing_url": "https://www.myntra.com/",
+      "notes": "Reliable when seller is Levi Strauss (India) Pvt Ltd.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 55,
+      "product_id": 16,
+      "store_id": 1,
+      "price_inr": 2300,
+      "seller_name": "MACCosmetics.in",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "Official ELCA India Stock",
+      "shipping_info": "2-3 Days",
+      "listing_url": "https://www.maccosmetics.in/",
+      "notes": "Official brand site, frequent mini freebies.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 35,
+      "product_id": 9,
+      "store_id": 12,
+      "price_inr": 2499,
+      "seller_name": "WatchHub_Replica",
+      "authenticity_status": "fake_risk",
+      "trust_score": 14,
+      "warranty_info": "Fake Module / No Warranty",
+      "shipping_info": "COD",
+      "listing_url": "https://insta-deals-reseller.shop/",
+      "notes": "G-Shocks are heavily counterfeited; serial won't register on Casio India.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 46,
+      "product_id": 13,
+      "store_id": 12,
+      "price_inr": 2799,
+      "seller_name": "ExportSurplus_Zara",
+      "authenticity_status": "fake_risk",
+      "trust_score": 20,
+      "warranty_info": "Factory Reject / Fake Tag",
+      "shipping_info": "COD",
+      "listing_url": "https://insta-deals-reseller.shop/",
+      "notes": "Zara does not authorize third-party marketplaces or Instagram surplus pages; labels are often cut or counterfeit.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 21,
+      "product_id": 5,
+      "store_id": 12,
+      "price_inr": 2899,
+      "seller_name": "Kicks_Factory_7A",
+      "authenticity_status": "fake_risk",
+      "trust_score": 12,
+      "warranty_info": "Counterfeit / 7A Copy",
+      "shipping_info": "3-6 Days",
+      "listing_url": "https://insta-deals-reseller.shop/",
+      "notes": "Guaranteed replica ('7A / UA quality'). Do not buy if seeking genuine Nike.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 39,
+      "product_id": 11,
+      "store_id": 1,
+      "price_inr": 3799,
+      "seller_name": "Levi.in",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "Official Levi's India",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.levi.in/",
+      "notes": "Full catalog & fresh batch.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 30,
+      "product_id": 8,
+      "store_id": 11,
+      "price_inr": 4899,
+      "seller_name": "Puma Sports India",
+      "authenticity_status": "caution",
+      "trust_score": 89,
+      "warranty_info": "Official Puma India Stock",
+      "shipping_info": "3-4 Days",
+      "listing_url": "https://www.ajio.com/",
+      "notes": "Cheapest genuine price when sold by Puma Sports India.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 31,
+      "product_id": 8,
+      "store_id": 10,
+      "price_inr": 5249,
+      "seller_name": "Puma Sports India",
+      "authenticity_status": "caution",
+      "trust_score": 89,
+      "warranty_info": "Official Puma India Stock",
+      "shipping_info": "2-3 Days",
+      "listing_url": "https://www.myntra.com/",
+      "notes": "Great EORS price from official Puma seller.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 25,
+      "product_id": 6,
+      "store_id": 9,
+      "price_inr": 5499,
+      "seller_name": "Random 3rd-Party Shoe Seller",
+      "authenticity_status": "fake_risk",
+      "trust_score": 32,
+      "warranty_info": "High Counterfeit Risk",
+      "shipping_info": "4-6 Days",
+      "listing_url": "https://www.flipkart.com/",
+      "notes": "Sambas at 50% off from unverified sellers are frequently fakes; only trust Adidas India seller.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 62,
+      "product_id": 17,
+      "store_id": 8,
+      "price_inr": 6400,
+      "seller_name": "Unknown Discount Seller",
+      "authenticity_status": "fake_risk",
+      "trust_score": 34,
+      "warranty_info": "Unverified Parallel Import / Fake",
+      "shipping_info": "3-5 Days",
+      "listing_url": "https://www.amazon.in/",
+      "notes": "Deep discounts on luxury serums from unverified 3rd-party sellers carry high fake/expired batch risk.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 5,
+      "product_id": 1,
+      "store_id": 12,
+      "price_inr": 6999,
+      "seller_name": "Airpods_Deals_IN (Instagram)",
+      "authenticity_status": "fake_risk",
+      "trust_score": 15,
+      "warranty_info": "No Apple Warranty (Clone Chip)",
+      "shipping_info": "COD Only",
+      "listing_url": "https://insta-deals-reseller.shop/",
+      "notes": "99% likely to be super-clone Airoha chip fake; Find My Precision Finding fails.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 29,
+      "product_id": 8,
+      "store_id": 1,
+      "price_inr": 6999,
+      "seller_name": "Puma India Official",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "Official Puma Warranty",
+      "shipping_info": "2-3 Days",
+      "listing_url": "https://in.puma.com/",
+      "notes": "100% genuine with extra 5% prepaid discount often available.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 34,
+      "product_id": 9,
+      "store_id": 10,
+      "price_inr": 7120,
+      "seller_name": "Flashtech Retail (Authorized)",
+      "authenticity_status": "caution",
+      "trust_score": 88,
+      "warranty_info": "2 Years Casio India Warranty",
+      "shipping_info": "2-3 Days",
+      "listing_url": "https://www.myntra.com/",
+      "notes": "Check Casio's official authorized online seller list before ordering (Flashtech/VRP are listed).",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 38,
+      "product_id": 10,
+      "store_id": 8,
+      "price_inr": 7195,
+      "seller_name": "VRP Telematics / Authorized",
+      "authenticity_status": "caution",
+      "trust_score": 86,
+      "warranty_info": "2 Years Fossil Warranty",
+      "shipping_info": "1-2 Days",
+      "listing_url": "https://www.amazon.in/",
+      "notes": "Verify seller is VRP Telematics or Cloudtail/Clicktech.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 33,
+      "product_id": 9,
+      "store_id": 2,
+      "price_inr": 7596,
+      "seller_name": "Casio Authorized (CLiQ)",
+      "authenticity_status": "genuine",
+      "trust_score": 95,
+      "warranty_info": "2 Years Casio India Warranty",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.tatacliq.com/",
+      "notes": "Best balance of low price + 100% authorized warranty.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 19,
+      "product_id": 5,
+      "store_id": 10,
+      "price_inr": 7645,
+      "seller_name": "Nike India Pvt Ltd",
+      "authenticity_status": "caution",
+      "trust_score": 90,
+      "warranty_info": "Genuine when seller = Nike India",
+      "shipping_info": "2-3 Days",
+      "listing_url": "https://www.myntra.com/",
+      "notes": "Cheapest genuine price during End of Reason Sale when sold by Nike India Pvt Ltd.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 37,
+      "product_id": 10,
+      "store_id": 2,
+      "price_inr": 7795,
+      "seller_name": "Fossil Authorized Partner",
+      "authenticity_status": "genuine",
+      "trust_score": 95,
+      "warranty_info": "2 Years Fossil Warranty",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.tatacliq.com/",
+      "notes": "Cheapest rock-solid authorized deal.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 20,
+      "product_id": 5,
+      "store_id": 11,
+      "price_inr": 7915,
+      "seller_name": "AJIO Official Nike",
+      "authenticity_status": "caution",
+      "trust_score": 86,
+      "warranty_info": "Genuine Official Stock",
+      "shipping_info": "3-5 Days",
+      "listing_url": "https://www.ajio.com/",
+      "notes": "Good coupon savings; inspect box seal upon arrival.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 60,
+      "product_id": 17,
+      "store_id": 5,
+      "price_inr": 8330,
+      "seller_name": "Nykaa Luxe Official",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "Official ELCA India Import",
+      "shipping_info": "1-2 Days",
+      "listing_url": "https://www.nykaa.com/",
+      "notes": "Cheapest verified genuine option during Luxe sales.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 27,
+      "product_id": 7,
+      "store_id": 10,
+      "price_inr": 8399,
+      "seller_name": "Brand Studio / Authorised NB",
+      "authenticity_status": "caution",
+      "trust_score": 86,
+      "warranty_info": "Verify Seller + Tag",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.myntra.com/",
+      "notes": "Frequently discounted 25-30%; check box hologram & stitching.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 61,
+      "product_id": 17,
+      "store_id": 2,
+      "price_inr": 8500,
+      "seller_name": "Tata CLiQ Palette",
+      "authenticity_status": "genuine",
+      "trust_score": 95,
+      "warranty_info": "Official ELCA India Import",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.tatacliq.com/",
+      "notes": "Authorized beauty partner.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 24,
+      "product_id": 6,
+      "store_id": 11,
+      "price_inr": 8799,
+      "seller_name": "Adidas India Marketing",
+      "authenticity_status": "caution",
+      "trust_score": 88,
+      "warranty_info": "Official Adidas India Stock",
+      "shipping_info": "3-5 Days",
+      "listing_url": "https://www.ajio.com/",
+      "notes": "Cheapest genuine deal with bank/coupon discounts when seller is Adidas India.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 59,
+      "product_id": 17,
+      "store_id": 6,
+      "price_inr": 8820,
+      "seller_name": "Sephora India",
+      "authenticity_status": "genuine",
+      "trust_score": 98,
+      "warranty_info": "Official ELCA India Import",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://sephora.in/",
+      "notes": "Authentic stock with loyalty discounts.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 17,
+      "product_id": 5,
+      "store_id": 1,
+      "price_inr": 8995,
+      "seller_name": "Nike.com/in (Ships from SG)",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "Authentic Nike Global Stock",
+      "shipping_info": "5-8 Days (KYC needed)",
+      "listing_url": "https://www.nike.com/in/",
+      "notes": "100% genuine; ships internationally so shipping fee applies under ₹14,000.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 18,
+      "product_id": 5,
+      "store_id": 7,
+      "price_inr": 8995,
+      "seller_name": "VegNonVeg India",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "Authorized Nike India Partner",
+      "shipping_info": "2-4 Days Domestic",
+      "listing_url": "https://www.vegnonveg.com/",
+      "notes": "Cheapest & fastest 100% genuine domestic option with no customs KYC hassle.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 32,
+      "product_id": 9,
+      "store_id": 1,
+      "price_inr": 9495,
+      "seller_name": "CasioIndiaShop.com",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "2 Years Casio India Warranty",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.casioindiashop.com/",
+      "notes": "Direct from Casio India.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 28,
+      "product_id": 7,
+      "store_id": 2,
+      "price_inr": 9599,
+      "seller_name": "Tata CLiQ Brand Store",
+      "authenticity_status": "genuine",
+      "trust_score": 94,
+      "warranty_info": "Authorized Stock",
+      "shipping_info": "3-5 Days",
+      "listing_url": "https://www.tatacliq.com/",
+      "notes": "Safe, verified alternative to open marketplaces.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 45,
+      "product_id": 13,
+      "store_id": 1,
+      "price_inr": 10990,
+      "seller_name": "Zara.com/in (Inditex India)",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "Official Zara 30-Day Return",
+      "shipping_info": "1-3 Days (Free over ₹2,990)",
+      "listing_url": "https://www.zara.com/in/",
+      "notes": "Only official online retailer for new Zara collections in India (drops to ~₹5,990 during Zara Semi-Annual Sale).",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 22,
+      "product_id": 6,
+      "store_id": 1,
+      "price_inr": 10999,
+      "seller_name": "Adidas.co.in",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "Official Adidas India Stock",
+      "shipping_info": "2-4 Days Free",
+      "listing_url": "https://www.adidas.co.in/",
+      "notes": "Full retail price, adiClub points included.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 23,
+      "product_id": 6,
+      "store_id": 7,
+      "price_inr": 10999,
+      "seller_name": "Superkicks India",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "Authorized Adidas Originals Partner",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.superkicks.in/",
+      "notes": "100% authentic sneakerhead boutique.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 36,
+      "product_id": 10,
+      "store_id": 1,
+      "price_inr": 11995,
+      "seller_name": "Fossil India",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "2 Years Fossil Warranty",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.fossil.com/en-in/",
+      "notes": "Full retail price.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 26,
+      "product_id": 7,
+      "store_id": 7,
+      "price_inr": 11999,
+      "seller_name": "VegNonVeg Official",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "Authorized NB India Partner",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.vegnonveg.com/",
+      "notes": "Guaranteed authentic New Balance India pair.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 3,
+      "product_id": 1,
+      "store_id": 9,
+      "price_inr": 18999,
+      "seller_name": "TREASURE HAUL ONLINE / SuperComNet",
+      "authenticity_status": "caution",
+      "trust_score": 84,
+      "warranty_info": "Official Apple Warranty (Verify Seller)",
+      "shipping_info": "Open-Box Delivery",
+      "listing_url": "https://www.flipkart.com/",
+      "notes": "Lowest genuine sale price ONLY when using Open-Box Delivery & checking serial before sharing OTP.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 50,
+      "product_id": 14,
+      "store_id": 13,
+      "price_inr": 19500,
+      "seller_name": "BeautyTech_Imports",
+      "authenticity_status": "fake_risk",
+      "trust_score": 11,
+      "warranty_info": "Fake Motor / Fire Hazard",
+      "shipping_info": "4-7 Days",
+      "listing_url": "https://supercheap-imports-in.com/",
+      "notes": "Counterfeit Dyson units cannot register serial on Dyson.in and lack heat control.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 4,
+      "product_id": 1,
+      "store_id": 8,
+      "price_inr": 20490,
+      "seller_name": "Appario / Clicktech Retail",
+      "authenticity_status": "caution",
+      "trust_score": 88,
+      "warranty_info": "Official Apple Warranty (Verify Seller)",
+      "shipping_info": "1-2 Days Prime",
+      "listing_url": "https://www.amazon.in/",
+      "notes": "Ensure seller is Clicktech Retail Private Ltd — avoid random 3rd-party sellers.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 2,
+      "product_id": 1,
+      "store_id": 3,
+      "price_inr": 21990,
+      "seller_name": "Croma Direct (Tata)",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "1 Year Official Apple India Warranty",
+      "shipping_info": "Same-day / Next-day",
+      "listing_url": "https://www.croma.com/",
+      "notes": "Cheapest authorized offline-backed deal with bank cashback.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 1,
+      "product_id": 1,
+      "store_id": 1,
+      "price_inr": 24900,
+      "seller_name": "Apple India Online",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "1 Year Official Apple India Warranty",
+      "shipping_info": "Free Express Delivery",
+      "listing_url": "https://www.apple.com/in/airpods-pro/",
+      "notes": "Full MRP, zero fake risk, free engraving.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 8,
+      "product_id": 2,
+      "store_id": 8,
+      "price_inr": 25990,
+      "seller_name": "Clicktech Retail Pvt Ltd",
+      "authenticity_status": "caution",
+      "trust_score": 89,
+      "warranty_info": "1 Year Sony India Warranty",
+      "shipping_info": "Next-Day Prime",
+      "listing_url": "https://www.amazon.in/",
+      "notes": "Cheapest genuine price when sold by Clicktech Retail; avoid unknown sellers.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 7,
+      "product_id": 2,
+      "store_id": 4,
+      "price_inr": 26990,
+      "seller_name": "Reliance Digital Direct",
+      "authenticity_status": "genuine",
+      "trust_score": 96,
+      "warranty_info": "1 Year Sony India Warranty",
+      "shipping_info": "1-3 Days",
+      "listing_url": "https://www.reliancedigital.in/",
+      "notes": "Authorized retailer with strong ICICI/HDFC instant discounts.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 9,
+      "product_id": 2,
+      "store_id": 2,
+      "price_inr": 27499,
+      "seller_name": "Tata CLiQ Authorized",
+      "authenticity_status": "genuine",
+      "trust_score": 95,
+      "warranty_info": "1 Year Sony India Warranty",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.tatacliq.com/",
+      "notes": "Curated authentic stock.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 16,
+      "product_id": 4,
+      "store_id": 8,
+      "price_inr": 28490,
+      "seller_name": "Clicktech Retail Pvt Ltd",
+      "authenticity_status": "caution",
+      "trust_score": 88,
+      "warranty_info": "1 Year Bose India Warranty",
+      "shipping_info": "Prime 1-Day",
+      "listing_url": "https://www.amazon.in/",
+      "notes": "Check Bose Music app pairing on delivery.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 15,
+      "product_id": 4,
+      "store_id": 3,
+      "price_inr": 29900,
+      "seller_name": "Croma Direct",
+      "authenticity_status": "genuine",
+      "trust_score": 96,
+      "warranty_info": "1 Year Bose India Warranty",
+      "shipping_info": "1-2 Days",
+      "listing_url": "https://www.croma.com/",
+      "notes": "Best verified deal via Tata Croma.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 6,
+      "product_id": 2,
+      "store_id": 1,
+      "price_inr": 31990,
+      "seller_name": "ShopAtSC (Sony India)",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "1 Year Sony India Warranty",
+      "shipping_info": "2-4 Days Free",
+      "listing_url": "https://shopatsc.com/",
+      "notes": "Official Sony India e-store.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 14,
+      "product_id": 4,
+      "store_id": 1,
+      "price_inr": 35900,
+      "seller_name": "Bose India Official",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "1 Year Bose India Warranty",
+      "shipping_info": "2-4 Days",
+      "listing_url": "https://www.boseindia.com/",
+      "notes": "Full MRP official site.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 44,
+      "product_id": 12,
+      "store_id": 13,
+      "price_inr": 38000,
+      "seller_name": "LuxMirrorBags.in",
+      "authenticity_status": "fake_risk",
+      "trust_score": 8,
+      "warranty_info": "Counterfeit / 'Mirror Copy'",
+      "shipping_info": "COD Available",
+      "listing_url": "https://supercheap-imports-in.com/",
+      "notes": "Gucci never discounts 75%+; guaranteed counterfeit.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 48,
+      "product_id": 14,
+      "store_id": 5,
+      "price_inr": 41900,
+      "seller_name": "Nykaa Direct (Authorized)",
+      "authenticity_status": "genuine",
+      "trust_score": 96,
+      "warranty_info": "2 Years Dyson India Warranty",
+      "shipping_info": "2-3 Days",
+      "listing_url": "https://www.nykaa.com/",
+      "notes": "Cheapest 100% authorized deal during Nykaa Luxe sales + card offers.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 49,
+      "product_id": 14,
+      "store_id": 3,
+      "price_inr": 42900,
+      "seller_name": "Croma Direct",
+      "authenticity_status": "genuine",
+      "trust_score": 96,
+      "warranty_info": "2 Years Dyson India Warranty",
+      "shipping_info": "1-2 Days",
+      "listing_url": "https://www.croma.com/",
+      "notes": "Trusted electronics store with instant HDFC discounts.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 47,
+      "product_id": 14,
+      "store_id": 1,
+      "price_inr": 45900,
+      "seller_name": "Dyson.in Official",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "2 Years Dyson India Warranty",
+      "shipping_info": "Free Next-Day (Metros)",
+      "listing_url": "https://www.dyson.in/",
+      "notes": "Direct from Dyson with complimentary styling brush promos.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 13,
+      "product_id": 3,
+      "store_id": 13,
+      "price_inr": 74500,
+      "seller_name": "SuperCheap Imports",
+      "authenticity_status": "fake_risk",
+      "trust_score": 24,
+      "warranty_info": "No India Warranty (Global/Refurb)",
+      "shipping_info": "5-7 Days",
+      "listing_url": "https://supercheap-imports-in.com/",
+      "notes": "High risk of unsealed global variant or refurbished device without Samsung India warranty.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 12,
+      "product_id": 3,
+      "store_id": 8,
+      "price_inr": 99999,
+      "seller_name": "Darshita Etel / Clicktech",
+      "authenticity_status": "caution",
+      "trust_score": 87,
+      "warranty_info": "1 Year Samsung India Warranty",
+      "shipping_info": "Prime 1-Day",
+      "listing_url": "https://www.amazon.in/",
+      "notes": "Lowest price from authorized Amazon distributor Darshita Etel. Avoid grey-market Dubai units.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 11,
+      "product_id": 3,
+      "store_id": 3,
+      "price_inr": 109999,
+      "seller_name": "Croma Direct",
+      "authenticity_status": "genuine",
+      "trust_score": 97,
+      "warranty_info": "1 Year Samsung India Warranty",
+      "shipping_info": "Same-day Pickup",
+      "listing_url": "https://www.croma.com/",
+      "notes": "Great bank EMI discounts and guaranteed Indian retail unit.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 10,
+      "product_id": 3,
+      "store_id": 1,
+      "price_inr": 119999,
+      "seller_name": "Samsung India Shop",
+      "authenticity_status": "genuine",
+      "trust_score": 99,
+      "warranty_info": "1 Year Samsung India Care",
+      "shipping_info": "Free Priority Shipping",
+      "listing_url": "https://www.samsung.com/in/",
+      "notes": "Includes corporate/student offers and exchange bonuses.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 43,
+      "product_id": 12,
+      "store_id": 2,
+      "price_inr": 162000,
+      "seller_name": "Tata CLiQ Luxury Curated",
+      "authenticity_status": "genuine",
+      "trust_score": 96,
+      "warranty_info": "Authentic Luxury Provenance",
+      "shipping_info": "Insured White-Glove",
+      "listing_url": "https://luxury.tatacliq.com/",
+      "notes": "Lowest trustworthy luxury price in India with bank privilege offers.",
+      "last_checked": "2026-12-02"
+    },
+    {
+      "id": 42,
+      "product_id": 12,
+      "store_id": 1,
+      "price_inr": 175000,
+      "seller_name": "Gucci India Boutique",
+      "authenticity_status": "genuine",
+      "trust_score": 100,
+      "warranty_info": "Official Gucci Care & Provenance",
+      "shipping_info": "Concierge / Boutique",
+      "listing_url": "https://www.gucci.com/",
+      "notes": "Ultimate authenticity guarantee.",
+      "last_checked": "2026-12-02"
+    }
+  ]
+};
+
+</script>
+<script>
+const STORAGE_KEYS = {
+  SAVED: "arshad_brandcheck_saved",
+  CUSTOM_PRODUCTS: "arshad_brandcheck_custom_products",
+  CUSTOM_LISTINGS: "arshad_brandcheck_custom_listings",
+  DELETED_PRODUCT_IDS: "arshad_brandcheck_deleted_products",
+  DELETED_LISTING_IDS: "arshad_brandcheck_deleted_listings",
+  CHECK_HISTORY: "arshad_brandcheck_check_history",
+};
+
+const VERIFIED_DOMAINS = {
+  "apple.com": "Apple Official Store",
+  "shopatsc.com": "Sony India Official",
+  "samsung.com": "Samsung India Official",
+  "boseindia.com": "Bose India Official",
+  "nike.com": "Nike Official",
+  "adidas.co.in": "Adidas India Official",
+  "in.puma.com": "Puma India Official",
+  "puma.com": "Puma Official",
+  "casioindiashop.com": "Casio India Official",
+  "fossil.com": "Fossil Official",
+  "levi.in": "Levi's India Official",
+  "gucci.com": "Gucci Official",
+  "zara.com": "Zara Official",
+  "dyson.in": "Dyson India Official",
+  "maccosmetics.in": "MAC Cosmetics India Official",
+  "croma.com": "Tata Croma (Authorized Retailer)",
+  "reliancedigital.in": "Reliance Digital (Authorized Retailer)",
+  "tatacliq.com": "Tata CLiQ / CLiQ Luxury",
+  "luxury.tatacliq.com": "Tata CLiQ Luxury",
+  "nykaa.com": "Nykaa / Nykaa Luxe",
+  "sephora.in": "Sephora India",
+  "vegnonveg.com": "VegNonVeg (Authorized Sneaker Boutique)",
+  "superkicks.in": "Superkicks (Authorized Sneaker Boutique)",
+};
+
+const CAUTION_MARKETPLACES = {
+  "amazon.in": "Amazon India (Open Marketplace — Verify 'Sold By' Seller)",
+  "flipkart.com": "Flipkart (Open Marketplace — Look for F-Assured & Authorized Seller)",
+  "myntra.com": "Myntra (Verify Brand Seller Name)",
+  "ajio.com": "AJIO / AJIO Luxe (Verify Brand Seller / AJIO Luxe)",
+};
+
+const RISKY_KEYWORDS = [
+  "7a", "first copy", "1st copy", "ua quality", "mirror copy", "master copy",
+  "replica", "factory reject", "surplus", "customs seized", "whatsapp",
+  "instagram", "insta", "telegram", "dm to order", "supercheap", "lot stock",
+];
+
+function readJson(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(key, value) {
+  localStorage.setItem(key, JSON.stringify(value));
+}
+
+const state = {
+  products: [],
+  stores: [],
+  selectedCategory: "all",
+  savedIds: new Set(readJson(STORAGE_KEYS.SAVED, [])),
+  searchTimer: null,
+};
+
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatINR(num) {
+  return "₹" + Number(num || 0).toLocaleString("en-IN");
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+}
+
+function authBadge(status) {
+  if (status === "genuine" || status === "verified") {
+    return `<span class="auth-pill genuine">✓ Verified Genuine</span>`;
+  }
+  if (status === "caution") {
+    return `<span class="auth-pill caution">! Verify Seller</span>`;
+  }
+  return `<span class="auth-pill fake_risk">✕ Fake Risk</span>`;
+}
+
+function getAllStores() {
+  return [...(window.BRANDCHECK_SEED?.stores || [])];
+}
+
+function getRawDataset() {
+  const seed = window.BRANDCHECK_SEED || { stores: [], products: [], listings: [] };
+  const deletedProdIds = new Set(readJson(STORAGE_KEYS.DELETED_PRODUCT_IDS, []));
+  const deletedListIds = new Set(readJson(STORAGE_KEYS.DELETED_LISTING_IDS, []));
+  const customProds = readJson(STORAGE_KEYS.CUSTOM_PRODUCTS, []);
+  const customLists = readJson(STORAGE_KEYS.CUSTOM_LISTINGS, []);
+
+  const storesMap = new Map(seed.stores.map((s) => [s.id, s]));
+  const products = [...seed.products, ...customProds].filter((p) => !deletedProdIds.has(p.id));
+  const listings = [...seed.listings, ...customLists]
+    .filter((l) => !deletedListIds.has(l.id))
+    .map((l) => {
+      const s = storesMap.get(l.store_id) || {};
+      return {
+        ...l,
+        store_name: s.name || l.store_name || "Store",
+        store_domain: s.domain || "",
+        store_type: s.store_type || "",
+        authenticity_tier: s.authenticity_tier || "caution",
+        authorized_partner: s.authorized_partner || 0,
+      };
+    });
+
+  return { stores: seed.stores, products, listings };
+}
+
+function enrichProduct(product, allListings) {
+  const listings = allListings
+    .filter((l) => l.product_id === product.id)
+    .map((l) => {
+      const mrp = product.mrp_inr || 1;
+      const diff = mrp - l.price_inr;
+      return {
+        ...l,
+        discount_pct: mrp > 0 ? Math.round((diff / mrp) * 1000) / 10 : 0,
+        savings_inr: Math.max(0, diff),
+      };
+    })
+    .sort((a, b) => a.price_inr - b.price_inr);
+
+  const cheapest_any = listings[0] || null;
+  const safe_listings = listings.filter((l) => l.authenticity_status === "genuine" || l.authenticity_status === "caution");
+  const strict_genuine = listings.filter((l) => l.authenticity_status === "genuine");
+  const risky_listings = listings.filter((l) => l.authenticity_status === "fake_risk");
+  const cheapest_safe = safe_listings[0] || null;
+  const cheapest_genuine = strict_genuine[0] || null;
+  const best_pick = cheapest_safe || cheapest_any;
+  const mrp = product.mrp_inr || 1;
+  const best_safe_price = best_pick ? best_pick.price_inr : mrp;
+  const best_savings_inr = Math.max(0, mrp - best_safe_price);
+
+  return {
+    ...product,
+    listings,
+    cheapest_any,
+    cheapest_safe,
+    cheapest_genuine,
+    risky_count: risky_listings.length,
+    safe_count: safe_listings.length,
+    best_safe_price,
+    best_savings_inr,
+    best_savings_pct: mrp > 0 ? Math.round((best_savings_inr / mrp) * 1000) / 10 : 0,
+  };
+}
+
+function updateSavedCount() {
+  document.getElementById("savedCount").textContent = state.savedIds.size;
+}
+
+function toggleSave(productId, event) {
+  if (event) event.stopPropagation();
+  if (state.savedIds.has(productId)) {
+    state.savedIds.delete(productId);
+    showToast("Removed from Arshad's Watchlist");
+  } else {
+    state.savedIds.add(productId);
+    showToast("Saved to Arshad's Watchlist");
+  }
+  writeJson(STORAGE_KEYS.SAVED, [...state.savedIds]);
+  updateSavedCount();
+  renderProducts(state.products);
+  renderWatchlist();
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.tab === tabName);
+  });
+  document.querySelectorAll(".tab-panel").forEach((p) => {
+    p.classList.toggle("active", p.id === `tab-${tabName}`);
+  });
+  if (tabName === "stores") loadStores();
+  if (tabName === "checker") loadAnalyzerHistory();
+  if (tabName === "watchlist") renderWatchlist();
+}
+
+async function loadOverview() {
+  const { stores, products, listings } = getRawDataset();
+  const genuine = listings.filter((l) => l.authenticity_status === "genuine").length;
+  const caution = listings.filter((l) => l.authenticity_status === "caution").length;
+  const risky = listings.filter((l) => l.authenticity_status === "fake_risk").length;
+  const verifiedStores = stores.filter((s) => s.authenticity_tier === "verified").length;
+
+  document.getElementById("statProducts").textContent = products.length;
+  document.getElementById("statSafe").textContent = genuine + caution;
+  document.getElementById("statRisky").textContent = risky;
+  document.getElementById("statStores").textContent = `${verifiedStores}/${stores.length}`;
+
+  const categories = [...new Set(products.map((p) => p.category))].sort();
+  const brands = [...new Set(products.map((p) => p.brand))].sort();
+
+  const pillsEl = document.getElementById("categoryPills");
+  pillsEl.innerHTML = `<button class="pill ${state.selectedCategory === "all" ? "active" : ""}" data-category="all" onclick="selectCategory('all', this)">All Categories</button>`;
+  categories.forEach((cat) => {
+    const btn = document.createElement("button");
+    btn.className = `pill ${state.selectedCategory === cat ? "active" : ""}`;
+    btn.dataset.category = cat;
+    btn.textContent = cat;
+    btn.onclick = () => selectCategory(cat, btn);
+    pillsEl.appendChild(btn);
+  });
+
+  const brandSel = document.getElementById("brandFilter");
+  const prevBrand = brandSel.value;
+  brandSel.innerHTML = `<option value="all">All Brands</option>`;
+  brands.forEach((b) => {
+    const opt = document.createElement("option");
+    opt.value = b;
+    opt.textContent = b;
+    brandSel.appendChild(opt);
+  });
+  if (brands.includes(prevBrand)) brandSel.value = prevBrand;
+}
+
+function selectCategory(category, btnEl) {
+  state.selectedCategory = category;
+  document.querySelectorAll("#categoryPills .pill").forEach((p) => p.classList.remove("active"));
+  if (btnEl) btnEl.classList.add("active");
+  loadProducts();
+}
+
+function debouncedLoadProducts() {
+  clearTimeout(state.searchTimer);
+  state.searchTimer = setTimeout(loadProducts, 200);
+}
+
+async function loadProducts() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const brand = document.getElementById("brandFilter").value;
+  const authenticity = document.getElementById("authFilter").value;
+  const sort = document.getElementById("sortFilter").value;
+
+  const { products, listings } = getRawDataset();
+  let results = [];
+
+  for (const p of products) {
+    if (state.selectedCategory !== "all" && p.category !== state.selectedCategory) continue;
+    if (brand !== "all" && p.brand !== brand) continue;
+
+    const enriched = enrichProduct(p, listings);
+
+    if (q) {
+      const haystack = [
+        enriched.name,
+        enriched.brand,
+        enriched.category,
+        enriched.description,
+        enriched.listings.map((l) => `${l.store_name} ${l.seller_name}`).join(" "),
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!haystack.includes(q)) continue;
+    }
+
+    if (authenticity === "genuine_only") {
+      enriched.listings = enriched.listings.filter((l) => l.authenticity_status === "genuine");
+      if (!enriched.listings.length) continue;
+    } else if (authenticity === "safe_only") {
+      enriched.listings = enriched.listings.filter(
+        (l) => l.authenticity_status === "genuine" || l.authenticity_status === "caution"
+      );
+      if (!enriched.listings.length) continue;
+    } else if (authenticity === "has_risky") {
+      if (enriched.risky_count === 0) continue;
+    }
+
+    results.push(enriched);
+  }
+
+  if (sort === "cheapest_genuine") {
+    results.sort((a, b) => {
+      const pickDiff = (a.is_arshad_pick ? 0 : 1) - (b.is_arshad_pick ? 0 : 1);
+      if (pickDiff !== 0) return pickDiff;
+      return (a.cheapest_safe?.price_inr ?? 1e9) - (b.cheapest_safe?.price_inr ?? 1e9);
+    });
+  } else if (sort === "cheapest_any") {
+    results.sort((a, b) => (a.cheapest_any?.price_inr ?? 1e9) - (b.cheapest_any?.price_inr ?? 1e9));
+  } else if (sort === "discount") {
+    results.sort((a, b) => b.best_savings_pct - a.best_savings_pct);
+  } else if (sort === "trust") {
+    results.sort(
+      (a, b) =>
+        Math.max(0, ...b.listings.map((l) => l.trust_score)) -
+        Math.max(0, ...a.listings.map((l) => l.trust_score))
+    );
+  }
+
+  state.products = results;
+  renderProducts(results);
+}
+
+function buildProductCardHtml(p) {
+  const isSaved = state.savedIds.has(p.id);
+  const bestSafe = p.cheapest_safe || p.cheapest_any;
+  const previewListings = p.listings.slice(0, 3);
+
+  const listingsHtml = previewListings
+    .map(
+      (l) => `
+      <div class="listing-row-mini ${l.authenticity_status === "fake_risk" ? "risky-row" : ""}">
+        <div class="listing-left">
+          <span class="status-dot ${l.authenticity_status === "fake_risk" ? "risky" : l.authenticity_status}"></span>
+          <span class="listing-store">${escapeHtml(l.store_name)}</span>
+        </div>
+        <div class="listing-right">
+          <span class="mono" style="font-weight:700">${formatINR(l.price_inr)}</span>
+          ${authBadge(l.authenticity_status)}
+        </div>
+      </div>`
+    )
+    .join("");
+
+  const cheapestTrap =
+    p.cheapest_any &&
+    p.cheapest_safe &&
+    p.cheapest_any.id !== p.cheapest_safe.id &&
+    p.cheapest_any.authenticity_status === "fake_risk";
+
+  const footerNote = cheapestTrap
+    ? `<span class="risk-note">⚠️ ${formatINR(p.cheapest_any.price_inr)} listing flagged as fake risk</span>`
+    : p.risky_count > 0
+    ? `<span class="risk-note">⚠️ ${p.risky_count} risky trap listing(s) flagged</span>`
+    : `<span class="safe-note">✓ ${p.safe_count} safe store option(s) verified</span>`;
+
+  return `
+    <article class="product-card">
+      <div class="product-top">
+        <div class="product-id-row">
+          <div class="product-emoji" style="background:${escapeHtml(p.accent_color)}">${escapeHtml(p.image_emoji)}</div>
+          <div>
+            <div class="brand-chip">
+              <span>${escapeHtml(p.brand)}</span>
+              ${p.is_arshad_pick ? `<span class="arshad-pick-badge">★ Arshad's Pick</span>` : ""}
+            </div>
+            <h3 class="product-title">${escapeHtml(p.name)}</h3>
+            <div class="product-cat">${escapeHtml(p.category)}</div>
+          </div>
+        </div>
+        <button class="bookmark-btn ${isSaved ? "saved" : ""}" onclick="toggleSave(${p.id}, event)" title="Save to Watchlist">
+          ${isSaved ? "★" : "☆"}
+        </button>
+      </div>
+
+      ${
+        bestSafe
+          ? `
+        <div class="deal-highlight">
+          <div>
+            <div class="label">Cheapest Safe &amp; Genuine Price</div>
+            <div class="deal-price-row">
+              <span class="price-main mono">${formatINR(bestSafe.price_inr)}</span>
+              ${p.best_savings_inr > 0 ? `<span class="price-mrp mono">${formatINR(p.mrp_inr)}</span>` : ""}
+              ${p.best_savings_pct > 0 ? `<span class="save-tag">-${p.best_savings_pct}%</span>` : ""}
+            </div>
+          </div>
+          <div class="best-store-meta">
+            <span class="best-store-name">${escapeHtml(bestSafe.store_name)}</span>
+            <span class="muted">Trust ${bestSafe.trust_score}/100</span>
+          </div>
+        </div>`
+          : ""
+      }
+
+      <div class="listings-preview">${listingsHtml}</div>
+
+      <div class="card-footer">
+        ${footerNote}
+        <button class="btn btn-sm btn-primary" onclick="openProductModal(${p.id})">
+          Compare ${p.listings.length} Sites →
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function renderProducts(list) {
+  const grid = document.getElementById("productsGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state">No matching brand products found. Try clearing your filters or add a new product!</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(buildProductCardHtml).join("");
+}
+
+function renderWatchlist() {
+  const grid = document.getElementById("watchlistGrid");
+  const saved = state.products.filter((p) => state.savedIds.has(p.id));
+  if (!saved.length) {
+    grid.innerHTML = `<div class="empty-state">Your Watchlist is empty. Click ☆ on any brand product to track its cheapest genuine price here.</div>`;
+    return;
+  }
+  grid.innerHTML = saved.map(buildProductCardHtml).join("");
+}
+
+function openProductModal(productId) {
+  const p = state.products.find((item) => item.id === productId);
+  if (!p) return;
+
+  document.getElementById("modalProductHeader").innerHTML = `
+    <div style="display:flex;align-items:center;gap:12px;">
+      <div class="product-emoji" style="background:${escapeHtml(p.accent_color)}">${escapeHtml(p.image_emoji)}</div>
+      <div>
+        <div class="brand-chip">${escapeHtml(p.brand)} · ${escapeHtml(p.category)}</div>
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="muted">Official Brand MRP: <strong class="mono">${formatINR(p.mrp_inr)}</strong></div>
+      </div>
+    </div>
+  `;
+
+  const rowsHtml = p.listings
+    .map(
+      (l) => `
+      <tr class="${l.authenticity_status === "fake_risk" ? "risky-tr" : ""}">
+        <td>
+          <strong>${escapeHtml(l.store_name)}</strong>
+          <div class="muted" style="font-size:0.76rem">Seller: ${escapeHtml(l.seller_name)}</div>
+        </td>
+        <td>
+          <strong class="mono" style="font-size:1rem">${formatINR(l.price_inr)}</strong>
+          <div style="font-size:0.75rem" class="${l.discount_pct > 0 ? "text-emerald" : "muted"}">
+            ${l.discount_pct > 0 ? `${l.discount_pct}% off MRP` : "At MRP"}
+          </div>
+        </td>
+        <td>
+          ${authBadge(l.authenticity_status)}
+          <div class="muted" style="font-size:0.75rem;margin-top:4px">Trust: <strong>${l.trust_score}/100</strong></div>
+        </td>
+        <td>
+          <div>${escapeHtml(l.warranty_info)}</div>
+          <div class="muted" style="font-size:0.75rem">${escapeHtml(l.shipping_info)} · ${escapeHtml(l.notes)}</div>
+        </td>
+        <td>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <a href="${escapeHtml(l.listing_url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Visit ↗</a>
+            <button class="btn btn-sm btn-danger-ghost" onclick="deleteListing(${l.id}, ${p.id})" title="Delete listing">🗑</button>
+          </div>
+        </td>
+      </tr>`
+    )
+    .join("");
+
+  const storeSelectOptions = state.stores
+    .map((s) => `<option value="${s.id}">${escapeHtml(s.name)} (Trust ${s.trust_score}/100)</option>`)
+    .join("");
+
+  document.getElementById("modalProductBody").innerHTML = `
+    <p class="muted" style="margin-top:0">${escapeHtml(p.description)}</p>
+    <div class="tip-banner">
+      <strong>🛡️ Arshad's Authenticity Check Tip:</strong> ${escapeHtml(p.auth_check_tips)}
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Site &amp; Seller</th>
+            <th>Price (INR)</th>
+            <th>Genuine or Not?</th>
+            <th>Warranty &amp; Notes</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+
+    <div class="inline-add-box">
+      <h4>+ Add Another Store Price Quote for ${escapeHtml(p.brand)}</h4>
+      <form onsubmit="submitNewListing(event, ${p.id})">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Shopping Site</label>
+            <select id="inlineStoreId" required>${storeSelectOptions}</select>
+          </div>
+          <div class="form-group">
+            <label>Price (₹)</label>
+            <input type="number" id="inlinePrice" required min="1" placeholder="e.g. 19999" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Seller Name</label>
+            <input type="text" id="inlineSeller" required placeholder="e.g. Clicktech Retail Pvt Ltd" />
+          </div>
+          <div class="form-group">
+            <label>Authenticity Status</label>
+            <select id="inlineAuthStatus">
+              <option value="genuine">Verified Genuine</option>
+              <option value="caution">Caution (Verify Seller)</option>
+              <option value="fake_risk">High Fake Risk</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Listing URL</label>
+            <input type="url" id="inlineUrl" placeholder="https://www.amazon.in/" />
+          </div>
+          <div class="form-group">
+            <label>Notes</label>
+            <input type="text" id="inlineNotes" placeholder="e.g. HDFC ₹1,500 instant discount" />
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn btn-primary btn-sm">Add Store Quote</button>
+          <button type="button" class="btn btn-sm btn-danger-ghost" onclick="deleteProduct(${p.id})">Delete Product</button>
+        </div>
+      </form>
+    </div>
+  `;
+
+  document.getElementById("productModal").classList.remove("hidden");
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.add("hidden");
+}
+
+function closeModalOnBackdrop(event, id) {
+  if (event.target.id === id) closeModal(id);
+}
+
+async function submitNewListing(event, productId) {
+  event.preventDefault();
+  const storeId = Number(document.getElementById("inlineStoreId").value);
+  const store = state.stores.find((s) => s.id === storeId) || {};
+  const authStatus = document.getElementById("inlineAuthStatus").value;
+  const trustMap = { genuine: Math.max(92, store.trust_score || 95), caution: 82, fake_risk: 22 };
+
+  const customLists = readJson(STORAGE_KEYS.CUSTOM_LISTINGS, []);
+  customLists.push({
+    id: Date.now(),
+    product_id: productId,
+    store_id: storeId,
+    price_inr: Number(document.getElementById("inlinePrice").value),
+    seller_name: document.getElementById("inlineSeller").value.trim(),
+    authenticity_status: authStatus,
+    trust_score: trustMap[authStatus] || 80,
+    warranty_info: store.warranty_support || "Standard Warranty",
+    shipping_info: "2-4 Days",
+    listing_url: document.getElementById("inlineUrl").value.trim() || "https://www.amazon.in/",
+    notes: document.getElementById("inlineNotes").value.trim() || "Logged by Arshad.",
+  });
+  writeJson(STORAGE_KEYS.CUSTOM_LISTINGS, customLists);
+
+  showToast("Store price quote added!");
+  await Promise.all([loadOverview(), loadProducts()]);
+  openProductModal(productId);
+}
+
+async function deleteListing(listingId, productId) {
+  const deleted = new Set(readJson(STORAGE_KEYS.DELETED_LISTING_IDS, []));
+  deleted.add(listingId);
+  writeJson(STORAGE_KEYS.DELETED_LISTING_IDS, [...deleted]);
+  showToast("Listing deleted");
+  await Promise.all([loadOverview(), loadProducts()]);
+  openProductModal(productId);
+}
+
+async function deleteProduct(productId) {
+  const deleted = new Set(readJson(STORAGE_KEYS.DELETED_PRODUCT_IDS, []));
+  deleted.add(productId);
+  writeJson(STORAGE_KEYS.DELETED_PRODUCT_IDS, [...deleted]);
+  closeModal("productModal");
+  showToast("Product removed from catalog");
+  state.savedIds.delete(productId);
+  writeJson(STORAGE_KEYS.SAVED, [...state.savedIds]);
+  updateSavedCount();
+  await Promise.all([loadOverview(), loadProducts()]);
+}
+
+function openAddProductModal() {
+  const sel = document.getElementById("newStoreId");
+  sel.innerHTML = state.stores
+    .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
+    .join("");
+  document.getElementById("addProductModal").classList.remove("hidden");
+}
+
+async function submitNewProduct(event) {
+  event.preventDefault();
+  const name = document.getElementById("newName").value.trim();
+  const brand = document.getElementById("newBrand").value.trim();
+  const category = document.getElementById("newCategory").value;
+  const mrp_inr = Number(document.getElementById("newMrp").value);
+  const description = document.getElementById("newDesc").value.trim() || `Authentic ${brand} ${name} tracked by Arshad.`;
+  const auth_check_tips = document.getElementById("newTips").value.trim() || "Check official serial/batch number and GST invoice on delivery.";
+
+  const productId = Date.now();
+  const customProds = readJson(STORAGE_KEYS.CUSTOM_PRODUCTS, []);
+  customProds.push({
+    id: productId,
+    name,
+    brand,
+    category,
+    mrp_inr,
+    image_emoji: "🏷️",
+    accent_color: "#4f46e5",
+    description,
+    auth_check_tips,
+    is_arshad_pick: 1,
+  });
+  writeJson(STORAGE_KEYS.CUSTOM_PRODUCTS, customProds);
+
+  const price = Number(document.getElementById("newPrice").value || 0);
+  if (price > 0) {
+    const storeId = Number(document.getElementById("newStoreId").value);
+    const store = state.stores.find((s) => s.id === storeId) || {};
+    const authStatus = document.getElementById("newAuthStatus").value;
+    const trustMap = { genuine: 96, caution: 82, fake_risk: 20 };
+    const customLists = readJson(STORAGE_KEYS.CUSTOM_LISTINGS, []);
+    customLists.push({
+      id: Date.now() + 1,
+      product_id: productId,
+      store_id: storeId,
+      price_inr: price,
+      seller_name: document.getElementById("newSeller").value.trim() || store.name || "Official Seller",
+      authenticity_status: authStatus,
+      trust_score: trustMap[authStatus] || 80,
+      warranty_info: store.warranty_support || "Standard Warranty",
+      shipping_info: "Standard Indian Delivery",
+      listing_url: document.getElementById("newUrl").value.trim() || "https://www.google.com",
+      notes: "Added by Arshad via BrandCheck Dashboard.",
+    });
+    writeJson(STORAGE_KEYS.CUSTOM_LISTINGS, customLists);
+  }
+
+  document.getElementById("addProductForm").reset();
+  closeModal("addProductModal");
+  showToast("Added to Arshad's BrandCheck!");
+  await Promise.all([loadOverview(), loadProducts()]);
+}
+
+async function loadStores() {
+  state.stores = getAllStores();
+  const grid = document.getElementById("storesGrid");
+  if (!grid) return;
+
+  grid.innerHTML = state.stores
+    .map((s) => {
+      const barColor =
+        s.authenticity_tier === "verified"
+          ? "#059669"
+          : s.authenticity_tier === "caution"
+          ? "#d97706"
+          : "#dc2626";
+      return `
+        <article class="store-card">
+          <div class="store-card-top">
+            <div>
+              <h3>${escapeHtml(s.name)}</h3>
+              <div class="store-domain">${escapeHtml(s.domain)} · ${escapeHtml(s.store_type)}</div>
+            </div>
+            ${authBadge(s.authenticity_tier)}
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:5px;">
+              <span>Trust Score</span>
+              <strong class="mono">${s.trust_score}/100</strong>
+            </div>
+            <div class="trust-meter">
+              <div class="trust-meter-fill" style="width:${s.trust_score}%;background:${barColor}"></div>
+            </div>
+          </div>
+          <p class="muted" style="margin:0">${escapeHtml(s.summary)}</p>
+          <div class="store-detail-box">
+            <div><strong>Warranty:</strong> ${escapeHtml(s.warranty_support)}</div>
+            <div style="margin-top:4px"><strong>Watch out:</strong> ${escapeHtml(s.red_flags)}</div>
+            <div style="margin-top:4px"><strong>Arshad's Tip:</strong> ${escapeHtml(s.buying_tips)}</div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function fillPreset(product, store, price, mrp) {
+  document.getElementById("chkProduct").value = product;
+  document.getElementById("chkStore").value = store;
+  document.getElementById("chkPrice").value = price;
+  document.getElementById("chkMrp").value = mrp;
+}
+
+async function runAnalyzer(event) {
+  event.preventDefault();
+  const product_name = document.getElementById("chkProduct").value.trim();
+  const store_or_url = document.getElementById("chkStore").value.trim();
+  const quoted_price_inr = Number(document.getElementById("chkPrice").value);
+  const mrp_inr = Number(document.getElementById("chkMrp").value);
+
+  const lower = store_or_url.toLowerCase();
+  let host = lower;
+  try {
+    const u = new URL(lower.includes("://") ? lower : `https://${lower}`);
+    host = u.hostname.replace(/^www\./, "");
+  } catch {
+    host = lower.split("/")[0];
+  }
+
+  const discount_pct = Math.round(((mrp_inr - quoted_price_inr) / mrp_inr) * 1000) / 10;
+  const reasons = [];
+  let risk_score = 35;
+
+  const matchedVerified = Object.entries(VERIFIED_DOMAINS).find(
+    ([d]) => host.includes(d) || lower.includes(d)
+  )?.[1];
+  const matchedCaution = Object.entries(CAUTION_MARKETPLACES).find(
+    ([d]) => host.includes(d) || lower.includes(d.split(".")[0])
+  )?.[1];
+  const matchedRiskKw = RISKY_KEYWORDS.filter(
+    (kw) => lower.includes(kw) || product_name.toLowerCase().includes(kw)
+  );
+
+  if (matchedVerified) {
+    risk_score -= 25;
+    reasons.push(`Recognized authorized/official domain: ${matchedVerified}.`);
+  } else if (matchedCaution) {
+    risk_score += 5;
+    reasons.push(`Open marketplace detected (${matchedCaution}). Authenticity depends on the specific 'Sold By' seller.`);
+  } else {
+    risk_score += 30;
+    reasons.push(`'${host || store_or_url}' is NOT on Arshad's verified authorized Indian retailer list.`);
+  }
+
+  if (matchedRiskKw.length) {
+    risk_score += 40;
+    reasons.push(`High-risk counterfeit indicators detected: ${matchedRiskKw.join(", ")}.`);
+  }
+  if (lower.startsWith("http://")) {
+    risk_score += 10;
+    reasons.push("Insecure HTTP link (lacks HTTPS encryption).");
+  }
+
+  if (discount_pct >= 60) {
+    risk_score += 35;
+    reasons.push(`Extreme ${discount_pct}% discount vs. MRP (${formatINR(mrp_inr)} → ${formatINR(quoted_price_inr)}). Major brands almost never discount 60%+ online — high replica/scam risk.`);
+  } else if (discount_pct >= 40) {
+    risk_score += 15;
+    reasons.push(`Steep ${discount_pct}% discount. Verify seller authorization, GST invoice, and open-box delivery.`);
+  } else if (discount_pct > 0) {
+    reasons.push(`Reasonable ${discount_pct}% savings below MRP (${formatINR(mrp_inr - quoted_price_inr)} saved).`);
+  } else if (discount_pct < 0) {
+    reasons.push(`Priced ${Math.abs(discount_pct)}% ABOVE official MRP — you can buy cheaper directly from the brand!`);
+  }
+
+  if (["apple", "airpods", "dyson", "gucci", "rolex"].some((b) => product_name.toLowerCase().includes(b)) && discount_pct >= 45) {
+    risk_score += 15;
+    reasons.push("Apple, Dyson, and luxury labels enforce strict pricing floors; 45%+ discounts are almost always clones or grey-market.");
+  }
+
+  risk_score = Math.max(5, Math.min(98, risk_score));
+  let verdict = "High Fake / Scam Risk — Avoid";
+  let verdict_code = "fake_risk";
+  if (risk_score <= 25) {
+    verdict = "Verified Genuine & Safe";
+    verdict_code = "genuine";
+  } else if (risk_score <= 55) {
+    verdict = "Caution — Verify Seller Before Paying";
+    verdict_code = "caution";
+  }
+
+  const trust_score = 100 - risk_score;
+  const history = readJson(STORAGE_KEYS.CHECK_HISTORY, []);
+  history.unshift({ product_name, store_or_url, quoted_price_inr, mrp_inr, verdict, risk_score, reasons });
+  writeJson(STORAGE_KEYS.CHECK_HISTORY, history.slice(0, 10));
+
+  const box = document.getElementById("analyzerResult");
+  box.className = `analyzer-result ${verdict_code}`;
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h4>${escapeHtml(verdict)}</h4>
+      <span class="mono" style="font-weight:700">Trust Score: ${trust_score}/100</span>
+    </div>
+    <div style="font-size:0.86rem">
+      <strong>${escapeHtml(product_name)}</strong> at <span class="mono">${formatINR(quoted_price_inr)}</span>
+      (MRP <span class="mono">${formatINR(mrp_inr)}</span> · ${discount_pct}% diff)
+    </div>
+    <ul>${reasons.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
+  `;
+  box.classList.remove("hidden");
+  loadAnalyzerHistory();
+}
+
+async function loadAnalyzerHistory() {
+  const items = readJson(STORAGE_KEYS.CHECK_HISTORY, []);
+  const listEl = document.getElementById("analyzerHistory");
+  if (!items.length) {
+    listEl.innerHTML = `<p class="muted">No checks recorded yet. Run an analysis on the left!</p>`;
+    return;
+  }
+
+  listEl.innerHTML = items
+    .map((item) => {
+      const code = item.risk_score <= 25 ? "genuine" : item.risk_score <= 55 ? "caution" : "fake_risk";
+      return `
+        <div class="history-item">
+          <div class="history-top">
+            <span>${escapeHtml(item.product_name)}</span>
+            ${authBadge(code)}
+          </div>
+          <div class="muted" style="font-size:0.78rem">
+            ${escapeHtml(item.store_or_url)} · <strong class="mono">${formatINR(item.quoted_price_inr)}</strong> vs MRP ${formatINR(item.mrp_inr)}
+          </div>
+        </div>`;
+    })
+    .join("");
+}
+
+async function bootstrap() {
+  updateSavedCount();
+  await Promise.all([loadOverview(), loadStores(), loadProducts()]);
+}
+
+bootstrap();
+
+</script>
+</body>
+</html>
